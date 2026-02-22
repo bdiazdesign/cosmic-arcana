@@ -218,6 +218,48 @@ h1, h2, h3 {
   transform: translateY(0);
 }
 
+.btn--secondary {
+  background: transparent;
+  color: var(--clr-star);
+  border: 1px solid var(--clr-accent);
+  font-weight: 400;
+}
+
+.btn--secondary:hover {
+  background: var(--clr-accent-glow);
+  border-color: var(--clr-star);
+  transform: translateY(-2px);
+}
+
+.btn--secondary:active {
+  transform: translateY(0);
+}
+
+/* ----------------------------------------------------------
+   Views (SPA containers)
+   ---------------------------------------------------------- */
+.view {
+  min-height: calc(100dvh - 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+}
+
+.view--path-select nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+}
+
+.view--path-select nav .btn {
+  margin-top: 0;
+}
+
 /* ----------------------------------------------------------
    Starfield (decorative)
    ---------------------------------------------------------- */
@@ -412,6 +454,51 @@ h1, h2, h3 {
 .card--entering {
   animation: cardEnter 0.45s ease both;
   animation-delay: var(--enter-delay, 0ms);
+}
+
+/* ----------------------------------------------------------
+   Three.js Scene Container
+   ---------------------------------------------------------- */
+#scene-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#scene-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: all;
+}
+
+/* While scene is active, #app sits above canvas but passes clicks through */
+#app.scene-active {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Vignette — soft blush darkening at viewport edges */
+#scene-container::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 48%,
+    rgba(160, 80, 110, 0.22) 100%
+  );
+}
+
+/* Header and footer always sit above the canvas */
+.site-header,
+.site-footer {
+  position: relative;
+  z-index: 100;
 }
 
 /* ----------------------------------------------------------

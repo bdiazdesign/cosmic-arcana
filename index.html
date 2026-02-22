@@ -6,6 +6,14 @@
     <meta name="description" content="Cosmic Arcana — a tarot deck where spirituality meets astrophysics." />
     <title>Cosmic Arcana</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <!-- Post-processing pipeline — must load after Three.js core -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
   </head>
 
   <body>
@@ -13,69 +21,23 @@
       <nav class="site-nav">
         <span class="logo">☽ Cosmic Arcana</span>
         <ul role="list">
-          <li><a href="#deck">The Deck</a></li>
-          <li><a href="#about">About</a></li>
+          <li><a href="#">The Deck</a></li>
+          <li><a href="#">About</a></li>
         </ul>
       </nav>
     </header>
 
-    <main>
-      <!-- Landing / Hero -->
-      <section class="hero" aria-labelledby="hero-heading">
-        <div class="hero__inner">
-          <p class="hero__eyebrow">Where the cosmos speaks</p>
-          <h1 id="hero-heading" class="hero__title">
-            Read the Universe.<br />Know Yourself.
-          </h1>
-          <p class="hero__body">
-            Cosmic Arcana is a handcrafted tarot deck drawn from the language of
-            astrophysics — supernovae, gravitational collapse, quantum
-            entanglement — recast as mirrors of the human experience.
-          </p>
-          <button id="shuffle-btn" class="btn btn--primary">
-            Explore the Deck
-          </button>
-
-        <!-- Decorative starfield (CSS-driven) -->
-        <div class="starfield" aria-hidden="true">
-          <span class="star"></span>
-          <span class="star"></span>
-          <span class="star"></span>
-          <span class="star"></span>
-          <span class="star"></span>
-          <span class="star"></span>
-          <span class="star"></span>
-          <span class="star"></span>
-          <span class="star"></span>
-          <span class="star"></span>
-        </div>
-      </div><!-- /.hero__inner -->
-      </section>
-
-      <!-- Deck Preview (stub — populated by JS) -->
-      <section id="deck" class="deck-section" aria-labelledby="deck-heading">
-        <h2 id="deck-heading" class="section-title">The Cards</h2>
-        <ul class="card-grid" role="list" id="card-grid">
-          <!-- Cards injected by script.js -->
-        </ul>
-      </section>
-
-      <!-- About -->
-      <section id="about" class="about-section" aria-labelledby="about-heading">
-        <h2 id="about-heading" class="section-title">About the Deck</h2>
-        <p>
-          Every card in Cosmic Arcana maps a cosmic phenomenon onto an archetypal
-          truth. The deck draws from general relativity, quantum mechanics, and
-          stellar evolution to create a symbolic vocabulary that feels ancient
-          because the universe itself is ancient.
-        </p>
-      </section>
+    <main id="app">
+      <!-- Populated by script.js -->
     </main>
 
     <footer class="site-footer">
       <p>&copy; <span id="year"></span> Cosmic Arcana. Crafted by hand.</p>
     </footer>
 
+    <div id="scene-container"></div>
+
     <script src="script.js"></script>
+    <script src="scene.js"></script>
   </body>
 </html>
