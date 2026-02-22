@@ -1,0 +1,429 @@
+/* ============================================================
+   Cosmic Arcana — Styles
+   Structure: Custom properties → Reset → Layout → Components
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   Custom Properties
+   ---------------------------------------------------------- */
+:root {
+  /* Color */
+  --clr-void: #05050f;
+  --clr-deep: #0d0d2b;
+  --clr-nebula: #1a0a2e;
+  --clr-star: #e8d9ff;
+  --clr-gold: #c9a84c;
+  --clr-gold-light: #f0d080;
+  --clr-accent: #7b4fa6;
+  --clr-accent-glow: rgba(123, 79, 166, 0.4);
+  --clr-text: #c5bedd;
+  --clr-text-muted: #7a7090;
+
+  /* Typography */
+  --font-serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: system-ui, -apple-system, sans-serif;
+  --font-size-base: 1rem;
+  --line-height: 1.7;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 8rem;
+
+  /* Layout */
+  --max-width: 72rem;
+  --radius: 0.5rem;
+  --radius-card: 1rem;
+}
+
+/* ----------------------------------------------------------
+   Reset
+   ---------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--clr-void);
+  color: var(--clr-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  min-height: 100dvh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul[role="list"] {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ----------------------------------------------------------
+   Typography
+   ---------------------------------------------------------- */
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  line-height: 1.2;
+  color: var(--clr-star);
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  text-align: center;
+  margin-bottom: var(--space-md);
+  letter-spacing: 0.04em;
+}
+
+/* ----------------------------------------------------------
+   Layout Utilities
+   ---------------------------------------------------------- */
+.container {
+  width: min(var(--max-width), 100% - var(--space-md) * 2);
+  margin-inline: auto;
+}
+
+/* ----------------------------------------------------------
+   Site Header / Nav
+   ---------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 100;
+  padding: var(--space-sm) var(--space-md);
+  background: linear-gradient(to bottom, rgba(5, 5, 15, 0.9), transparent);
+  backdrop-filter: blur(4px);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--max-width);
+  margin-inline: auto;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--clr-gold);
+  letter-spacing: 0.06em;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.site-nav a {
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+  transition: color 0.2s ease;
+}
+
+.site-nav a:hover {
+  color: var(--clr-star);
+}
+
+/* ----------------------------------------------------------
+   Hero Section
+   ---------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 60%, var(--clr-nebula) 0%, var(--clr-void) 70%);
+  padding: var(--space-lg) var(--space-md);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 44rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.hero__eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clr-gold);
+}
+
+.hero__title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: 0.02em;
+  color: var(--clr-star);
+}
+
+.hero__body {
+  max-width: 34rem;
+  color: var(--clr-text);
+  font-size: 1.05rem;
+}
+
+/* ----------------------------------------------------------
+   Button
+   ---------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  margin-top: var(--space-sm);
+  padding: 0.75rem 2rem;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn--primary {
+  background: var(--clr-gold);
+  color: var(--clr-void);
+  font-weight: 700;
+  box-shadow: 0 0 0 0 var(--clr-gold-light);
+}
+
+.btn--primary:hover {
+  background: var(--clr-gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 0 20px 4px rgba(201, 168, 76, 0.35);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+}
+
+/* ----------------------------------------------------------
+   Starfield (decorative)
+   ---------------------------------------------------------- */
+.starfield {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--clr-star);
+  opacity: 0;
+  animation: twinkle var(--duration, 4s) var(--delay, 0s) infinite ease-in-out;
+}
+
+/* Scatter stars via nth-child */
+.star:nth-child(1)  { top:  8%; left: 15%; --duration: 3.2s; --delay: 0.1s; }
+.star:nth-child(2)  { top: 22%; left: 72%; --duration: 4.8s; --delay: 0.7s; }
+.star:nth-child(3)  { top: 45%; left: 88%; --duration: 3.6s; --delay: 1.3s; }
+.star:nth-child(4)  { top: 60%; left: 30%; --duration: 5.2s; --delay: 0.4s; }
+.star:nth-child(5)  { top: 78%; left: 55%; --duration: 4.0s; --delay: 2.1s; }
+.star:nth-child(6)  { top: 12%; left: 50%; --duration: 3.8s; --delay: 0.9s; }
+.star:nth-child(7)  { top: 35%; left:  8%; --duration: 5.5s; --delay: 1.7s; }
+.star:nth-child(8)  { top: 55%; left: 65%; --duration: 4.2s; --delay: 0.3s; }
+.star:nth-child(9)  { top: 85%; left: 20%; --duration: 3.4s; --delay: 1.1s; }
+.star:nth-child(10) { top: 90%; left: 80%; --duration: 4.6s; --delay: 2.5s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0;    transform: scale(1); }
+  50%       { opacity: 0.85; transform: scale(1.5); }
+}
+
+/* ----------------------------------------------------------
+   Deck Section
+   ---------------------------------------------------------- */
+.deck-section {
+  padding: var(--space-xl) var(--space-md);
+  background: var(--clr-deep);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-md);
+  max-width: var(--max-width);
+  margin-inline: auto;
+}
+
+/* Card component */
+.card {
+  background: var(--clr-nebula);
+  border: 1px solid var(--clr-accent);
+  border-radius: var(--radius-card);
+  padding: var(--space-md) var(--space-sm);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  box-shadow: 0 12px 40px var(--clr-accent-glow);
+}
+
+.card__symbol {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.card__name {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--clr-gold);
+  letter-spacing: 0.04em;
+}
+
+.card__arcana {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+}
+
+/* ----------------------------------------------------------
+   About Section
+   ---------------------------------------------------------- */
+.about-section {
+  padding: var(--space-xl) var(--space-md);
+  max-width: 44rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.about-section p {
+  color: var(--clr-text);
+  font-size: 1.05rem;
+}
+
+/* ----------------------------------------------------------
+   Footer
+   ---------------------------------------------------------- */
+.site-footer {
+  padding: var(--space-md);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--clr-text-muted);
+  border-top: 1px solid rgba(123, 79, 166, 0.2);
+}
+
+/* ----------------------------------------------------------
+   Card Flip — 3D state
+   ---------------------------------------------------------- */
+
+/* Remove padding from .card itself; each face carries its own */
+.card {
+  perspective: 900px;
+  padding: 0;
+}
+
+.card__inner {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.card--flipped .card__inner {
+  transform: rotateY(180deg);
+}
+
+.card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-sm);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--radius-card);
+}
+
+.card__back {
+  transform: rotateY(180deg);
+  background: var(--clr-nebula);
+  justify-content: flex-start;
+  padding-top: var(--space-md);
+  overflow: hidden;
+}
+
+.card__keywords {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-gold);
+  margin-bottom: var(--space-xs);
+}
+
+.card__meaning {
+  font-size: 0.8rem;
+  color: var(--clr-text);
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* ----------------------------------------------------------
+   Card entrance animation
+   ---------------------------------------------------------- */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.card--entering {
+  animation: cardEnter 0.45s ease both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+/* ----------------------------------------------------------
+   Reduced Motion
+   ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

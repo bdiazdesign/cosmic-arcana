@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Supernova",
+    "arcana": "Major",
+    "number": 0,
+    "symbol": "✦",
+    "keywords": ["transformation", "release", "brilliance"],
+    "meaning": "A star exhausts its fuel and dies in spectacular light. So too must we burn through what no longer serves us to reveal what we truly are."
+  },
+  {
+    "id": 2,
+    "name": "Gravitational Collapse",
+    "arcana": "Major",
+    "number": 1,
+    "symbol": "◉",
+    "keywords": ["density", "inevitability", "surrender"],
+    "meaning": "When mass exceeds its own resistance, collapse is not failure — it is the birth of something denser, stranger, and more powerful."
+  },
+  {
+    "id": 3,
+    "name": "Entanglement",
+    "arcana": "Major",
+    "number": 2,
+    "symbol": "⟁",
+    "keywords": ["connection", "non-locality", "mirroring"],
+    "meaning": "Two particles, once joined, remain correlated across any distance. Some bonds defy space and time."
+  },
+  {
+    "id": 4,
+    "name": "Event Horizon",
+    "arcana": "Major",
+    "number": 3,
+    "symbol": "◌",
+    "keywords": ["threshold", "point of no return", "mystery"],
+    "meaning": "The boundary beyond which nothing — not even light — escapes. Stand at the edge and know what you are willing to cross into."
+  },
+  {
+    "id": 5,
+    "name": "Dark Matter",
+    "arcana": "Major",
+    "number": 4,
+    "symbol": "▲",
+    "keywords": ["the unseen", "structure", "faith"],
+    "meaning": "Most of the universe is invisible. The forces that shape your life are often the ones you cannot directly observe."
+  },
+  {
+    "id": 6,
+    "name": "Redshift",
+    "arcana": "Major",
+    "number": 5,
+    "symbol": "≋",
+    "keywords": ["distance", "longing", "expansion"],
+    "meaning": "Light from receding stars stretches toward red. Distance changes how we perceive what once felt close."
+  },
+  {
+    "id": 7,
+    "name": "Perihelion",
+    "arcana": "Minor",
+    "number": 6,
+    "symbol": "⊙",
+    "keywords": ["closeness", "intensity", "brief warmth"],
+    "meaning": "The point in an orbit nearest the sun. A moment of maximum warmth — cherish it, for the orbit continues."
+  },
+  {
+    "id": 8,
+    "name": "Solar Wind",
+    "arcana": "Minor",
+    "number": 7,
+    "symbol": "〜",
+    "keywords": ["influence", "pressure", "invisible force"],
+    "meaning": "Charged particles streaming from the sun sculpt the magnetospheres of entire worlds. You carry an influence you may not feel."
+  }
+]
